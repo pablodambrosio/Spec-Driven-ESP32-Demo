@@ -1,0 +1,80 @@
+# PWM Driver Firmware
+
+Firmware project for a PWM driver.
+
+## Overview
+
+This repository contains the firmware source and supporting documentation for
+controlling a PWM driver. The project is currently organized as a lightweight
+starting point for implementation.
+
+The device will support controlling up to 6 PWM signals.
+
+## Hardware Components
+
+| Component | Part / Model | Purpose | Notes | Link |
+| --- | --- | --- | --- | --- |
+| Microcontroller | RP2350-Zero | Generates PWM control signals, interfaces with the I2C display, and handles the rotary encoder switch | RP2350 using the Zero board from Waveshare | [Waveshare RP2350-Zero](https://www.waveshare.com/wiki/RP2350-Zero) |
+| Rotary Encoder | KY-040 | Provides user input for menu navigation and value selection | KY-040 from AZDelivery | [AZDelivery KY-040 rotary encoder module](https://www.az-delivery.de/en/products/drehimpulsgeber-modul?variant=8159936118880) |
+| Display | SSD1306 | Displays the selected PWM port, status, configuration, and menu information | 0.96 inch OLED SSD1306 display I2C 128 x 64 pixels | [AZDelivery 0.96 inch OLED SSD1306 display](https://www.az-delivery.de/en/products/0-96zolldisplay) |
+
+## Project Structure
+
+```text
+.
+|-- docs/     Project notes and documentation
+|-- src/      Firmware source code
+`-- README.md
+```
+
+## Documentation
+
+- [User Interface Spec](docs/user-interface.md)
+- [Spec-Driven Development](docs/spec-driven-development.md)
+
+## Pinout
+
+| Signal | MCU Pin | Function     | Direction | Pull-up                  | Peripheral |
+|--------|---------|--------------|-----------|--------------------------|------------|
+| GP0    | 0       | I2C SDA      | IN/OUT    | External (required)      | Display    |
+| GP1    | 1       | I2C SCL      | IN/OUT    | External (required)      | Display    |
+| GP2    | 2       | PWM 1        | OUT       | None                     | Connector  |
+| GP3    | 3       | PWM 2        | OUT       | None                     | Connector  |
+| GP4    | 4       | PWM 3        | OUT       | None                     | Connector  |
+| GP5    | 5       | PWM 4        | OUT       | None                     | Connector  |
+| GP6    | 6       | PWM 5        | OUT       | None                     | Connector  |
+| GP7    | 7       | PWM 6        | OUT       | None                     | Connector  |
+| GP8    | 8       | Encoder CLK  | IN        | Internal (enable)        | Encoder    |
+| GP9    | 9       | Encoder DT   | IN        | Internal (enable)        | Encoder    |
+| GP10   | 10      | Button       | IN        | Internal (enable)        | User Input |
+
+## Development
+
+Language: C
+
+### Strategy
+
+Rather than using an RTOS, the firmware will separate functionality across 2 cores in bare-metal fashion.
+
+For debugging, `stdio` should be attached to the UART/USB interface.
+
+### Multicore Strategy
+
+Core task separation:
+
+Core 0: hardware/control
+
+- encoder polling CLK/DATA (Rotary Encoder)
+- switch debounce (Rotary Encoder)
+- PWM outputs
+- main state machine
+
+Core 1: UI
+
+- I2C display
+- screen/menu rendering
+- periodic status updates
+
+## Status
+
+Initial firmware repository setup.
