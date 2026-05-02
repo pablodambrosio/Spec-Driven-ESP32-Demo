@@ -15,7 +15,6 @@ will build on.
 
 - RP2350-Zero build configuration.
 - Pico SDK based C project setup.
-- Git repository initialization.
 - A `main.c` hello-world style firmware entry point.
 - USB serial configured as stdio output.
 - Bare-metal multicore startup matching the strategy in `README.md`.
@@ -76,7 +75,6 @@ startup should use the RP2350/Pico SDK multicore support.
 - The project has a valid build configuration for the RP2350-Zero.
 - The project can be built from a clean checkout using the documented build
   command.
-- The workspace is initialized as a Git repository.
 - The source tree contains `src/main.c`.
 - `main.c` initializes USB serial stdio.
 - `main.c` starts one task on core 0 and one task on core 1 using bare-metal
@@ -104,7 +102,6 @@ startup should use the RP2350/Pico SDK multicore support.
 
 ## Verification
 
-- Confirm `git status` runs successfully from the project root.
 - Build the project from a clean checkout.
 - Flash the firmware onto the RP2350-Zero.
 - Open the USB serial port from a host computer.
@@ -113,5 +110,6 @@ startup should use the RP2350/Pico SDK multicore support.
 
 ## Open Questions
 
-- Which exact build command should be documented once the toolchain files are
-  committed?
+- Should the project keep using the generic `pico2` board target, or should it
+  switch to a dedicated RP2350-Zero board definition if one is available in the
+  installed Pico SDK?

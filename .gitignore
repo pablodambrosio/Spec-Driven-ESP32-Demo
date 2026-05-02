@@ -1,0 +1,15 @@
+# Generated firmware artifacts
+*.bin
+*.dis
+*.elf
+*.elf.map
+*.hex
+*.uf2
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+.idea/
+
+# Project-standard VS Code workflow is intentionally versioned
+!.vscode/

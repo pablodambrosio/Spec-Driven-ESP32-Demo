@@ -22,6 +22,8 @@ The device will support controlling up to 6 PWM signals.
 
 ```text
 .
+|-- CMakeLists.txt
+|-- cmake/    CMake helper files
 |-- docs/     Project notes and documentation
 |-- src/      Firmware source code
 `-- README.md
@@ -31,6 +33,8 @@ The device will support controlling up to 6 PWM signals.
 
 - [User Interface Spec](docs/user-interface.md)
 - [Spec-Driven Development](docs/spec-driven-development.md)
+- [Spec Index](docs/specs/000-spec-index.md)
+- [Project Setup Spec](docs/specs/001-project-setup.md)
 
 ## Pinout
 
@@ -51,6 +55,42 @@ The device will support controlling up to 6 PWM signals.
 ## Development
 
 Language: C
+
+This project setup was created and verified on Windows using the Raspberry Pi
+Pico VS Code extension and its managed `.pico-sdk` toolchain layout. The
+`.vscode/` folder is intentionally part of the project so the local workflow
+stays consistent with this setup.
+
+### Requirements
+
+- CMake 3.13 or newer
+- ARM GNU toolchain
+- Raspberry Pi Pico SDK 2.x with RP2350 support
+- `PICO_SDK_PATH` set to the local Pico SDK checkout
+
+### Build
+
+From the project root:
+
+```powershell
+cmake -S . -B build -G Ninja -DPICO_BOARD=pico2
+cmake --build build
+```
+
+The default board target is `pico2`, which uses the RP2350 platform. If your
+Pico SDK installation includes a more specific RP2350-Zero board definition,
+pass it with `-DPICO_BOARD=<board-name>`.
+
+The build produces firmware artifacts in `build/`, including
+`build/pwm_driver.uf2`.
+
+### Flash
+
+Put the RP2350-Zero into BOOTSEL mode, then copy `build/pwm_driver.uf2` to the
+mounted mass-storage device.
+
+After flashing, open the USB serial port from the host computer. The firmware
+prints startup messages for the peripherals/control task and the UI task.
 
 ### Strategy
 

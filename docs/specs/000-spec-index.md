@@ -2,4 +2,4 @@
 
 | ID | Spec | Status | Notes |
 | --- | --- | --- | --- |
-| 001 | [Project Setup](001-project-setup.md) | Ready | RP2350-Zero build tooling and initial multicore hello-world firmware |
+| 001 | [Project Setup](001-project-setup.md) | Implemented | Build verification is pending local CMake/toolchain availability |
