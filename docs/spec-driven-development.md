@@ -114,21 +114,18 @@ Index template:
 
 | ID | Spec | Status | Notes |
 | --- | --- | --- | --- |
-| 001 | [User Interface](001-user-interface.md) | Draft | Main OLED and encoder behavior |
-| 002 | [PWM Output](002-pwm-output.md) | Planned | PWM generation and limits |
-| 003 | [Encoder Input](003-encoder-input.md) | Planned | Rotation, button, and debounce behavior |
+| 001 | [User Interface](001-user-interface.md) | NOT STARTED | Main OLED and encoder behavior |
+| 002 | [PWM Output](002-pwm-output.md) | NOT STARTED | PWM generation and limits |
+| 003 | [Encoder Input](003-encoder-input.md) | NOT STARTED | Rotation, button, and debounce behavior |
 ```
 
 Status values:
 
 | Status | Meaning |
 | --- | --- |
-| Draft | The behavior is being written or discussed |
-| Ready | The spec is clear enough to implement |
-| In Progress | Implementation has started |
-| Implemented | Code exists for the spec |
-| Verified | The implementation has been checked against the acceptance criteria |
-| Deferred | The spec is intentionally postponed |
+| NOT STARTED | The spec or implementation has not started yet |
+| PARTIAL | The spec or implementation has started but is not verified complete |
+| COMPLETED | The implementation has been checked against the acceptance criteria |
 
 ## Template
 
@@ -136,6 +133,10 @@ Copy the structure below when creating a new feature spec.
 
 ```md
 # Feature Name
+
+## Status
+
+Status: NOT STARTED
 
 ## Goal
 
@@ -215,3 +216,4 @@ Describe the expected behavior in normal operation.
 - Prefer concrete values over vague descriptions.
 - Update the spec when behavior changes.
 - Keep open questions visible until they are resolved.
+- Use only `NOT STARTED`, `PARTIAL`, or `COMPLETED` for spec status.

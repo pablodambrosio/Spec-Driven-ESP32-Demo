@@ -108,8 +108,6 @@ startup should use the RP2350/Pico SDK multicore support.
 - Confirm the UI task startup message is printed.
 - Confirm the peripherals/control task startup message is printed.
 
-## Open Questions
+## Status
 
-- Should the project keep using the generic `pico2` board target, or should it
-  switch to a dedicated RP2350-Zero board definition if one is available in the
-  installed Pico SDK?
+Status: COMPLETED
