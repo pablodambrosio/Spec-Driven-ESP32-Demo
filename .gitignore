@@ -13,3 +13,6 @@ Thumbs.db
 
 # Project-standard VS Code workflow is intentionally versioned
 !.vscode/
+
+#build artifacts
+build

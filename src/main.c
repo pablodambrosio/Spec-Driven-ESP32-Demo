@@ -28,10 +28,10 @@ static void ui_task(void)
 
 static void peripherals_task(void)
 {
-    printf("Core 0: peripherals/control task started\r\n");
+    printf("Core 0: Peripherals/control task started\r\n");
 
     while (true) {
-        printf("Core 0: peripherals/control task running\r\n");
+        printf("Core 0: Peripherals/control task running\r\n");
         sleep_ms(TASK_SLEEP_MS);
     }
 }
