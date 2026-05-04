@@ -10,6 +10,48 @@
 #define USB_CONNECT_TIMEOUT_MS 5000
 #define TASK_SLEEP_MS 1000
 
+static void handle_encoder_scroll(const encoder_scroll_event_t *event, void *context)
+{
+    (void)context;
+
+    const char *direction = event->direction > 0 ? "up" : "down";
+    const char *speed = event->fast ? "fast" : "normal";
+
+    printf("Encoder scroll: %s, speed=%s, step=%d, position=%ld\r\n",
+        direction,
+        speed,
+        event->step,
+        event->position);
+}
+
+static void handle_encoder_press(void *context)
+{
+    (void)context;
+    printf("Encoder switch: pressed\r\n");
+}
+
+static void handle_encoder_release(encoder_press_type_t press_type, void *context)
+{
+    (void)context;
+
+    const char *press_name =
+        press_type == ENCODER_PRESS_LONG ? "long" : "short";
+
+    printf("Encoder switch: released, press=%s\r\n", press_name);
+}
+
+static void handle_encoder_short_press(void *context)
+{
+    (void)context;
+    printf("Encoder switch: short press\r\n");
+}
+
+static void handle_encoder_long_press(void *context)
+{
+    (void)context;
+    printf("Encoder switch: long press\r\n");
+}
+
 static void wait_for_usb_stdio(void)
 {
     const absolute_time_t timeout = make_timeout_time_ms(USB_CONNECT_TIMEOUT_MS);
@@ -37,27 +79,21 @@ static void ui_task(void)
 static void peripherals_task(void)
 {
     printf("Core 0: Peripherals/control task started\r\n");
-    printf("Encoder bring-up: CLK=GP8 DT=GP9 SWITCH=GP10, internal pull-ups enabled\r\n");
+    printf("Encoder input: CLK=GP8 DT=GP9 SWITCH=GP10, short/long press and fast scroll enabled\r\n");
 
-    encoder_init();
-    encoder_event_t encoder_event;
+    const encoder_event_t encoder_callbacks = {
+        .on_scroll = handle_encoder_scroll,
+        .on_press = handle_encoder_press,
+        .on_release = handle_encoder_release,
+        .on_short_press = handle_encoder_short_press,
+        .on_long_press = handle_encoder_long_press,
+        .context = NULL,
+    };
+
+    encoder_init(&encoder_callbacks);
 
     while (true) {
-        if (encoder_poll(&encoder_event)) {
-            if (encoder_event.rotation_delta > 0) {
-                printf("Encoder: clockwise, position=%ld\r\n", encoder_event.position);
-            } else if (encoder_event.rotation_delta < 0) {
-                printf("Encoder: counterclockwise, position=%ld\r\n", encoder_event.position);
-            }
-
-            if (encoder_event.switch_pressed_event) {
-                printf("Encoder switch: pressed\r\n");
-            }
-            if (encoder_event.switch_released_event) {
-                printf("Encoder switch: released\r\n");
-            }
-        }
-
+        encoder_poll();
         sleep_ms(1);
     }
 }

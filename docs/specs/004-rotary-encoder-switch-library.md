@@ -2,7 +2,7 @@
 
 ## Status
 
-Status: NOT STARTED
+Status: COMPLETED
 
 ## Goal
 
@@ -51,6 +51,7 @@ fast scrolling with accelerated step amounts.
 | Fast scroll event | Application/debug state | Reports direction with accelerated step amount. |
 | Short press event | Application/debug state | Reports a completed short press. |
 | Long press event | Application/debug state | Reports a long press once per hold. |
+| Release event | Application/debug state | Reports release with short or long press classification. |
 | Raw debug output | USB serial stdio | Prints events during hardware verification. |
 
 ## State
@@ -67,7 +68,7 @@ fast scrolling with accelerated step amounts.
 ## Behavior
 
 The library initializes the encoder and switch pins, polls the GPIO inputs, and
-returns zero or more input events without blocking.
+emits input events through registered callbacks without blocking.
 
 Clockwise rotation produces a scroll up event. Counterclockwise rotation
 produces a scroll down event. Normal scrolling reports a step amount of `1`.
@@ -93,7 +94,7 @@ The release after a long press should not also produce a short-press event.
 
 - Rotary encoder and button details are documented outside the README.
 - README links to the canonical rotary encoder and button document.
-- The firmware exposes a reusable input event API.
+- The firmware exposes a reusable callback-based input event API.
 - Clockwise movement emits scroll up events.
 - Counterclockwise movement emits scroll down events.
 - Slow movement emits step amount `1`.
@@ -101,6 +102,7 @@ The release after a long press should not also produce a short-press event.
 - Short button presses emit short-press events.
 - Long button holds emit long-press events.
 - Button release after a long press does not also emit a short press.
+- Release events identify whether the completed hold was short or long.
 - Firmware builds successfully.
 - Hardware verification confirms all event types over USB serial.
 
@@ -112,7 +114,7 @@ The release after a long press should not also produce a short-press event.
 - Inputs use internal pull-ups.
 - Switch is active-low.
 - Initial long-press threshold: 700 ms.
-- Initial fast-scroll threshold: 120 ms between logical detents.
+- Verified fast-scroll threshold: 10 ms between logical detents.
 - Initial normal scroll step: `1`.
 - Initial fast scroll step: `10`.
 - Keep the event API independent from UI or PWM state.
@@ -124,23 +126,21 @@ The release after a long press should not also produce a short-press event.
 | `README.md` | High-level project overview and links. |
 | `docs/rotary-encoder-button.md` | Canonical encoder and button reference. |
 | `src/encoder.c` | Current bring-up implementation to evolve into the library. |
-| `src/encoder.h` | Current input API to expand with semantic events. |
+| `src/encoder.h` | Callback-based input event API. |
 | `src/main.c` | Temporary debug output during verification. |
 
 ## Verification
 
-- Build the firmware.
-- Flash the firmware onto the RP2350-Zero.
-- Rotate slowly clockwise and confirm scroll up with step `1`.
-- Rotate slowly counterclockwise and confirm scroll down with step `1`.
-- Rotate quickly and confirm fast scroll events with step `10`.
-- Press and release quickly and confirm short press.
-- Hold the switch and confirm one long press.
-- Confirm release after long press does not emit short press.
+- Build verified with the local Pico toolchain.
+- Firmware flashed onto the RP2350-Zero.
+- Slow clockwise rotation produces scroll up with step `1`.
+- Slow counterclockwise rotation produces scroll down with step `1`.
+- Fast rotation produces accelerated scroll events with step `10`.
+- Short press is detected.
+- Long press is detected.
+- Release after long press does not emit short press.
+- Fast-scroll sensitivity verified with a 10 ms threshold.
 
 ## Open Questions
 
-- Should fast-scroll acceleration use a single fixed multiplier or multiple
-  speed bands later?
-- Should scroll up/down naming be tied to clockwise/counterclockwise forever, or
-  should direction inversion become a configuration option?
+- Should scroll up/down direction inversion become a configuration option later?
