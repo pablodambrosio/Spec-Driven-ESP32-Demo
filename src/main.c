@@ -5,6 +5,7 @@
 #include "pico/stdio_usb.h"
 
 #include "display.h"
+#include "encoder.h"
 
 #define USB_CONNECT_TIMEOUT_MS 5000
 #define TASK_SLEEP_MS 1000
@@ -29,7 +30,6 @@ static void ui_task(void)
     }
 
     while (true) {
-        printf("Core 1: UI task running\r\n");
         sleep_ms(TASK_SLEEP_MS);
     }
 }
@@ -37,10 +37,28 @@ static void ui_task(void)
 static void peripherals_task(void)
 {
     printf("Core 0: Peripherals/control task started\r\n");
+    printf("Encoder bring-up: CLK=GP8 DT=GP9 SWITCH=GP10, internal pull-ups enabled\r\n");
+
+    encoder_init();
+    encoder_event_t encoder_event;
 
     while (true) {
-        printf("Core 0: Peripherals/control task running\r\n");
-        sleep_ms(TASK_SLEEP_MS);
+        if (encoder_poll(&encoder_event)) {
+            if (encoder_event.rotation_delta > 0) {
+                printf("Encoder: clockwise, position=%ld\r\n", encoder_event.position);
+            } else if (encoder_event.rotation_delta < 0) {
+                printf("Encoder: counterclockwise, position=%ld\r\n", encoder_event.position);
+            }
+
+            if (encoder_event.switch_pressed_event) {
+                printf("Encoder switch: pressed\r\n");
+            }
+            if (encoder_event.switch_released_event) {
+                printf("Encoder switch: released\r\n");
+            }
+        }
+
+        sleep_ms(1);
     }
 }
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-Status: NOT STARTED
+Status: COMPLETED
 
 ## Goal
 
@@ -30,6 +30,7 @@ navigation or final UI behavior.
 - PWM value editing.
 - Full UI state machine behavior.
 - Long-press or shortcut behavior unless needed for basic switch validation.
+- Fast scroll - precise scroll
 
 ## Inputs
 
@@ -85,6 +86,10 @@ is complete, or another simple debug path.
 - Use pull-ups or pull-downs consistently with the selected wiring.
 - Prefer a simple implementation that can be replaced or expanded by the later
   UI spec.
+- Pin mapping: encoder CLK on GP8, encoder DT on GP9, encoder switch on GP10.
+- Inputs use internal pull-ups. The switch is treated as active-low.
+- Bring-up output uses USB serial only.
+- The tested encoder reports one step per detent with two valid A/B transitions.
 
 ## Related Files
 
@@ -92,19 +97,19 @@ is complete, or another simple debug path.
 | --- | --- |
 | `README.md` | Hardware overview and project notes. |
 | `src/main.c` | Current firmware entry point. |
+| `src/encoder.c` | Encoder and switch GPIO polling implementation. |
+| `src/encoder.h` | Encoder and switch bring-up interface. |
 | `docs/specs/002-display-bringup.md` | Prior output bring-up milestone. |
 
 ## Verification
 
-- Build the firmware.
-- Flash the firmware onto the RP2350-Zero.
-- Rotate the encoder clockwise and confirm the expected debug event.
-- Rotate the encoder counterclockwise and confirm the expected debug event.
-- Press and release the switch and confirm the expected debug events.
-- Confirm bounce does not create obvious repeated events.
+- Build verified with the local Pico toolchain.
+- Firmware flashed onto the RP2350-Zero.
+- Clockwise rotation produces the expected debug event.
+- Counterclockwise rotation produces the expected debug event.
+- Push switch press and release events are detected reliably.
+- Basic debounce prevents obvious repeated switch events.
 
 ## Open Questions
 
-- Which RP2350-Zero pins will be assigned to encoder A, encoder B, and switch?
-- Should bring-up output use USB serial only, or also display events once the
-  display is working?
+- None.

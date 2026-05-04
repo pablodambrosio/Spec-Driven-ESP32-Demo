@@ -37,7 +37,8 @@ pico_sdk_init()
 
 add_executable(pwm-driver
         src/main.c
-        src/display.c)
+        src/display.c
+        src/encoder.c)
 
 pico_set_program_name(pwm-driver "pwm-driver")
 pico_set_program_version(pwm-driver "0.1")
