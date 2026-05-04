@@ -35,6 +35,7 @@ The device will support controlling up to 6 PWM signals.
 - [Spec-Driven Development](docs/spec-driven-development.md)
 - [Spec Index](docs/specs/000-spec-index.md)
 - [Project Setup Spec](docs/specs/001-project-setup.md)
+- [Rotary Encoder and Button](docs/rotary-encoder-button.md)
 
 ## Pinout
 
@@ -48,9 +49,12 @@ The device will support controlling up to 6 PWM signals.
 | GP5    | 5       | PWM 4        | OUT       | None                     | Connector  |
 | GP6    | 6       | PWM 5        | OUT       | None                     | Connector  |
 | GP7    | 7       | PWM 6        | OUT       | None                     | Connector  |
-| GP8    | 8       | Encoder CLK  | IN        | Internal (enable)        | Encoder    |
-| GP9    | 9       | Encoder DT   | IN        | Internal (enable)        | Encoder    |
-| GP10   | 10      | Button       | IN        | Internal (enable)        | User Input |
+| GP8    | 8       | Encoder CLK  | IN        | See rotary encoder docs  | Encoder    |
+| GP9    | 9       | Encoder DT   | IN        | See rotary encoder docs  | Encoder    |
+| GP10   | 10      | Button       | IN        | See rotary encoder docs  | User Input |
+
+Rotary encoder and button wiring, pull-up, debounce, long-press, and fast-scroll
+behavior are documented in [Rotary Encoder and Button](docs/rotary-encoder-button.md).
 
 ![RP2350-Zero board pin detail](docs/imgs/RP2350-Zero-details.png)
 

@@ -86,10 +86,9 @@ is complete, or another simple debug path.
 - Use pull-ups or pull-downs consistently with the selected wiring.
 - Prefer a simple implementation that can be replaced or expanded by the later
   UI spec.
-- Pin mapping: encoder CLK on GP8, encoder DT on GP9, encoder switch on GP10.
-- Inputs use internal pull-ups. The switch is treated as active-low.
+- Pin mapping, pull-ups, and tested detent behavior are documented in
+  `docs/rotary-encoder-button.md`.
 - Bring-up output uses USB serial only.
-- The tested encoder reports one step per detent with two valid A/B transitions.
 
 ## Related Files
 
@@ -99,6 +98,7 @@ is complete, or another simple debug path.
 | `src/main.c` | Current firmware entry point. |
 | `src/encoder.c` | Encoder and switch GPIO polling implementation. |
 | `src/encoder.h` | Encoder and switch bring-up interface. |
+| `docs/rotary-encoder-button.md` | Canonical rotary encoder and button reference. |
 | `docs/specs/002-display-bringup.md` | Prior output bring-up milestone. |
 
 ## Verification
