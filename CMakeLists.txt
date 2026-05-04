@@ -35,7 +35,9 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(pwm-driver src/main.c )
+add_executable(pwm-driver
+        src/main.c
+        src/display.c)
 
 pico_set_program_name(pwm-driver "pwm-driver")
 pico_set_program_version(pwm-driver "0.1")
@@ -48,7 +50,8 @@ pico_enable_stdio_usb(pwm-driver 1)
 target_link_libraries(pwm-driver
         pico_stdlib
         pico_multicore
-        pico_stdio_usb)
+        pico_stdio_usb
+        hardware_i2c)
 
 # Add the standard include files to the build
 target_include_directories(pwm-driver PRIVATE

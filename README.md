@@ -52,6 +52,8 @@ The device will support controlling up to 6 PWM signals.
 | GP9    | 9       | Encoder DT   | IN        | Internal (enable)        | Encoder    |
 | GP10   | 10      | Button       | IN        | Internal (enable)        | User Input |
 
+![RP2350-Zero board pin detail](docs/imgs/RP2350-Zero-details.png)
+
 ## Development
 
 Language: C
@@ -82,11 +84,11 @@ Pico SDK installation includes a more specific RP2350-Zero board definition,
 pass it with `-DPICO_BOARD=<board-name>`.
 
 The build produces firmware artifacts in `build/`, including
-`build/pwm_driver.uf2`.
+`build/pwm-driver.uf2`.
 
 ### Flash
 
-Put the RP2350-Zero into BOOTSEL mode, then copy `build/pwm_driver.uf2` to the
+Put the RP2350-Zero into BOOTSEL mode, then copy `build/pwm-driver.uf2` to the
 mounted mass-storage device.
 
 After flashing, open the USB serial port from the host computer. The firmware
