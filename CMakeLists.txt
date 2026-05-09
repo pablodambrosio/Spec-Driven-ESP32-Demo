@@ -40,6 +40,35 @@ add_executable(pwm-driver
         src/display.c
         src/encoder.c)
 
+set(U8G2_CSRC_DIR ${CMAKE_CURRENT_LIST_DIR}/lib/u8g2/csrc)
+
+target_sources(pwm-driver PRIVATE
+        ${U8G2_CSRC_DIR}/u8g2_bitmap.c
+        ${U8G2_CSRC_DIR}/u8g2_box.c
+        ${U8G2_CSRC_DIR}/u8g2_buffer.c
+        ${U8G2_CSRC_DIR}/u8g2_cleardisplay.c
+        ${U8G2_CSRC_DIR}/u8g2_d_memory.c
+        ${U8G2_CSRC_DIR}/u8g2_d_setup.c
+        ${U8G2_CSRC_DIR}/u8g2_font.c
+        ${U8G2_CSRC_DIR}/u8g2_fonts.c
+        ${U8G2_CSRC_DIR}/u8g2_hvline.c
+        ${U8G2_CSRC_DIR}/u8g2_intersection.c
+        ${U8G2_CSRC_DIR}/u8g2_kerning.c
+        ${U8G2_CSRC_DIR}/u8g2_ll_hvline.c
+        ${U8G2_CSRC_DIR}/u8g2_setup.c
+        ${U8G2_CSRC_DIR}/u8x8_8x8.c
+        ${U8G2_CSRC_DIR}/u8x8_byte.c
+        ${U8G2_CSRC_DIR}/u8x8_cad.c
+        ${U8G2_CSRC_DIR}/u8x8_d_ssd1306_128x64_noname.c
+        ${U8G2_CSRC_DIR}/u8x8_debounce.c
+        ${U8G2_CSRC_DIR}/u8x8_display.c
+        ${U8G2_CSRC_DIR}/u8x8_fonts.c
+        ${U8G2_CSRC_DIR}/u8x8_gpio.c
+        ${U8G2_CSRC_DIR}/u8x8_setup.c
+        ${U8G2_CSRC_DIR}/u8x8_string.c
+        ${U8G2_CSRC_DIR}/u8x8_u16toa.c
+        ${U8G2_CSRC_DIR}/u8x8_u8toa.c)
+
 pico_set_program_name(pwm-driver "pwm-driver")
 pico_set_program_version(pwm-driver "0.1")
 
@@ -57,6 +86,7 @@ target_link_libraries(pwm-driver
 # Add the standard include files to the build
 target_include_directories(pwm-driver PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}
+        ${U8G2_CSRC_DIR}
 )
 
 pico_add_extra_outputs(pwm-driver)

@@ -25,6 +25,7 @@ The device will support controlling up to 6 PWM signals.
 |-- CMakeLists.txt
 |-- cmake/    CMake helper files
 |-- docs/     Project notes and documentation
+|-- lib/      External libraries and submodules
 |-- src/      Firmware source code
 `-- README.md
 ```
@@ -35,6 +36,7 @@ The device will support controlling up to 6 PWM signals.
 - [Spec-Driven Development](docs/spec-driven-development.md)
 - [Spec Index](docs/specs/000-spec-index.md)
 - [Project Setup Spec](docs/specs/001-project-setup.md)
+- [U8g2 Display Library Integration Spec](docs/specs/005-u8g2-display-library-integration.md)
 - [Rotary Encoder and Button](docs/rotary-encoder-button.md)
 
 ## Pinout
@@ -73,13 +75,15 @@ stays consistent with this setup.
 - ARM GNU toolchain
 - Raspberry Pi Pico SDK 2.x with RP2350 support
 - `PICO_SDK_PATH` set to the local Pico SDK checkout
+- Git submodules initialized for external libraries
 
 ### Build
 
 From the project root:
 
 ```powershell
-cmake -S . -B build -G Ninja -DPICO_BOARD=pico2
+git submodule update --init --recursive
+cmake -S . -B build -G Ninja -DPICO_BOARD=waveshare_rp2350_zero
 cmake --build build
 ```
 
@@ -103,6 +107,12 @@ prints startup messages for the peripherals/control task and the UI task.
 Rather than using an RTOS, the firmware will separate functionality across 2 cores in bare-metal fashion.
 
 For debugging, `stdio` should be attached to the UART/USB interface.
+
+### Display Rendering
+
+The SSD1306 OLED is rendered through U8g2, included as a Git submodule under
+`lib/u8g2`. The project currently uses a local Pico SDK I2C adapter in
+`src/display.c` for the display wiring on GP0/GP1.
 
 ### Multicore Strategy
 
