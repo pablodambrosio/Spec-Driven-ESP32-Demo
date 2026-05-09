@@ -157,7 +157,7 @@ larger amount, such as `10`, so a quick twist can move through larger numeric
 ranges efficiently.
 
 The firmware reports input through callbacks. The scroll callback receives
-direction, step amount, fast-scroll state, and the relative encoder position.
+direction, step amount, fast-scroll state.
 
 Planned defaults:
 

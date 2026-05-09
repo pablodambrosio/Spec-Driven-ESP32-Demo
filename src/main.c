@@ -10,6 +10,8 @@
 #define USB_CONNECT_TIMEOUT_MS 5000
 #define TASK_SLEEP_MS 1000
 
+int32_t position = 0;
+
 static void handle_encoder_scroll(const encoder_scroll_event_t *event, void *context)
 {
     (void)context;
@@ -17,11 +19,14 @@ static void handle_encoder_scroll(const encoder_scroll_event_t *event, void *con
     const char *direction = event->direction > 0 ? "up" : "down";
     const char *speed = event->fast ? "fast" : "normal";
 
+    position += event->direction * event->step;
+
     printf("Encoder scroll: %s, speed=%s, step=%d, position=%ld\r\n",
         direction,
         speed,
         event->step,
-        event->position);
+        position);
+
 }
 
 static void handle_encoder_press(void *context)

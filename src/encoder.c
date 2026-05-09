@@ -17,7 +17,6 @@
 static encoder_event_t encoder_callbacks;
 static uint8_t previous_encoder_state;
 static int8_t encoder_transition_accumulator;
-static int32_t encoder_position;
 static uint32_t last_scroll_ms;
 static bool has_scroll_time;
 
@@ -42,7 +41,6 @@ static bool switch_read_pressed(void)
 
 static void encoder_report_scroll(int8_t direction, uint32_t now_ms)
 {
-    encoder_position += direction;
 
     const uint32_t elapsed_ms = now_ms - last_scroll_ms;
     const bool fast = has_scroll_time && elapsed_ms <= ENCODER_FAST_SCROLL_MS;
@@ -54,8 +52,7 @@ static void encoder_report_scroll(int8_t direction, uint32_t now_ms)
         const encoder_scroll_event_t event = {
             .direction = direction,
             .step = fast ? ENCODER_FAST_SCROLL_STEP : ENCODER_NORMAL_SCROLL_STEP,
-            .fast = fast,
-            .position = encoder_position,
+            .fast = fast
         };
 
         encoder_callbacks.on_scroll(&event, encoder_callbacks.context);
@@ -84,7 +81,6 @@ void encoder_init(const encoder_event_t *callbacks)
 
     previous_encoder_state = encoder_read_state();
     encoder_transition_accumulator = 0;
-    encoder_position = 0;
     last_scroll_ms = 0;
     has_scroll_time = false;
 

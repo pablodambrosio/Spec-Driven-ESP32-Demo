@@ -8,7 +8,6 @@ typedef struct {
     int8_t direction;
     int8_t step;
     bool fast;
-    int32_t position;
 } encoder_scroll_event_t;
 
 typedef enum {
